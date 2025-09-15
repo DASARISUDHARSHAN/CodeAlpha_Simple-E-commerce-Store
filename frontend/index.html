@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-Mart - Your Smart Shopping Destination</title>
+    <link rel="stylesheet" href="styles/style.css">
+    
+
+</head>
+<body>
+    
+    <!-- The video is in the main-content block, but since we are showing the loading screen
+         for a couple of seconds, the video will start playing in the background
+         at the same time as the animation of the project title.
+     -->
+    <div class="main-content">
+        <!-- The video tag for the looping background video -->
+        <video autoplay muted playsinline id="background-video">
+            <source src="styles/1d5690da-f1d7-42c0-9643-2fe4ea491c78.mp4" type="video/mp4">
+            <!-- IMPORTANT: Replace the 'src' attribute with your own video URL. -->
+            <!-- The 'playsinline' attribute is crucial for mobile playback. -->
+        </video>
+    
+        <!-- Navigation Bar -->
+        <header>
+            <nav class="navbar">
+                <div class="logo">S-Mart</div>
+                <ul class="nav-links">
+                    <li><a href="productsAdmin.html">Shop All</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <a href="login.html">Login</a> |
+                    <a href="signup.html">SignUp</a>
+                    <a href="productsAdmin.html">🛒</a>
+                </div>
+            </nav>
+        </header>
+    
+        <!-- Main Hero Section with Text and CTA Button -->
+        <main class="hero-section">
+            <div class="hero-text">
+                <h1></h1> <!-- Title will be updated by JavaScript -->
+                <p>Your Smart Shopping Destination</p>
+                <br>
+                <a href="productsAdmin.html" class="cta-button">Shop Now</a>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Loading Screen: This is the initial screen that shows the "S" animation -->
+    <div class="loading-screen">
+        <h1 class="loading-text">S</h1>
+        
+        <!-- Image containers for the message-style layout -->
+        <div class="loading-image image-1" ></div>
+        <div class="loading-image image-2" ></div>
+        <div class="loading-image image-3" ></div>
+        <div class="loading-image image-4" ></div>
+        <div class="loading-image image-5" ></div>
+        <div class="loading-image image-6" ></div>
+        <div class="loading-image image-7" ></div>
+        <div class="loading-image image-8" ></div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loadingScreen = document.querySelector('.loading-screen');
+            const mainContent = document.querySelector('.main-content');
+            const heroTitle = document.querySelector('.hero-text h1');
+            
+            // Check if the animation has already been played in this session
+            const animationPlayed = sessionStorage.getItem('animationPlayed');
+            if (animationPlayed) {
+                // If it has, skip the animation and show the content immediately
+                loadingScreen.style.display = 'none';
+                mainContent.style.display = 'block';
+                heroTitle.innerHTML = 'S-Mart';
+                return; // Exit the script to prevent animation from starting
+            }
+            
+            const loadingText = document.querySelector('.loading-text');
+            const images = document.querySelectorAll('.loading-image');
+            
+            // Helper function for a delay using Promises
+            const delay = ms => new Promise(res => setTimeout(res, ms));
+            
+            // Define the animation sequence for the logo
+            async function animateLogo() {
+                try {
+                    // Step 1: "S" appears and zooms in
+                    await delay(1000); // Initial delay to show the big S
+                    loadingText.classList.add('zoomed');
+                    
+                    // Step 2: "mart" appears next to "S"
+                    await delay(1000);
+                    loadingText.innerHTML = 'Smart';
+                    loadingText.classList.add('mart-added');
+                    
+                    // Step 3: "-" appears between "S" and "mart"
+                    await delay(1000);
+                    loadingText.innerHTML = 'S-Mart';
+                    
+                    // The rest of the page transition is handled separately
+                } catch (error) {
+                    console.error('Logo animation failed:', error);
+                }
+            }
+            
+            // Define the animation sequence for the images
+            async function animateImages() {
+                try {
+                    const totalDuration = 3000;
+                    const interval = totalDuration / images.length;
+                    
+                    for (let i = 0; i < images.length; i++) {
+                        await delay(interval);
+                        images[i].classList.add('visible');
+                    }
+                } catch (error) {
+                    console.error('Image animation failed:', error);
+                }
+            }
+            
+            // Start both animations simultaneously
+            animateLogo();
+            animateImages();
+            
+            // Wait for all animations to complete before transitioning to the main page
+            setTimeout(() => {
+                loadingScreen.style.opacity = '0';
+                heroTitle.innerHTML = 'S-Mart';
+                mainContent.style.display = 'block';
+                
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 1000); // Wait for the fade-out to finish
+
+                // Set the session storage item to prevent the animation from replaying
+                sessionStorage.setItem('animationPlayed', 'true');
+            }, 4500); // This duration should be slightly longer than your longest animation sequence
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-Mart Sign Up</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="styles/login&signup.css" rel="stylesheet">
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-4">
+    <div class="card">
+        <h2 class="card-title">S-Mart</h2>
+        <h3 class="card-subtitle">SIGN UP</h3>
+        <form id="signup-form" class="space-y-6">
+            <div class="form-group">
+                <label for="signup-email" class="form-label">Email</label>
+                <input type="email" id="signup-email" name="email" class="form-input" placeholder="your.email@example.com">
+            </div>
+            <div class="form-group">
+                <label for="signup-password" class="form-label">Password</label>
+                <input type="password" id="signup-password" name="password" class="form-input" placeholder="set password">
+            </div>
+            <button type="submit" class="cta-button">SIGN UP</button>
+            <div class="social-login">
+                <span class="or-separator">OR</span>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">G</a>
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">in</a>
+                </div>
+            </div>
+            <p class="login-link">
+                Already a user? <a href="login.html" class="link">LOGIN</a>
+            </p>
+        </form>
+    </div>
+    
+    <!-- ✅ New: JavaScript for form submission -->
+    <script>
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+
+            try {
+                const response = await fetch('http://localhost:3000/api/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    alert('✅ ' + result.message);
+                    window.location.href = 'login.html';
+                } else {
+                    alert('❌ ' + result.error);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('❌ Network error: Could not connect to the server.');
+            }
+        });
+    </script>
+</body>
+</html>

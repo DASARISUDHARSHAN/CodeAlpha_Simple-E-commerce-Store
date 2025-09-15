@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-Mart - All Products</title>
+    <link rel="stylesheet" href="styles/productsAdmin.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">S-Mart</div>
+            <ul class="nav-links">
+                <li><a href="#recents">Recent</a></li>
+                <li class="dropdown">
+                    <a href="#">Shopping</a>
+                    <div class="dropdown-content">
+                        <a href="#men">Men</a>
+                        <a href="#women">Women</a>
+                        <a href="#kids">Kids</a>
+                    </div>
+                </li>
+                <li><a href="#electronics">Electronics</a></li>
+                <li><a href="#home-appliances">Home Appliances</a></li>
+                <li><a href="#grocery">Grocery</a></li>
+                <li class="dropdown">
+                    <a href="#">More</a>
+                    <div class="dropdown-content">
+                        <a href="#furniture">Furniture</a>
+                        <a href="#cosmetics">Cosmetics</a>
+                        <a href="#toys">Toys</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="nav-icons">
+                <a href="login.html">Login</a> |
+                <a href="signup.html">SignUp</a>
+                <a href="#">🛒</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Offers Section -->
+    <section class="offers-section">
+        <h2 class="section-title">Special Offers!</h2>
+        <div class="offers-slider">
+            <div class="offer-card">
+                <h3>50% Off on Mobile Phones</h3>
+                <p>Limited Time Offer!</p>
+            </div>
+            <div class="offer-card">
+                <h3>Extra 20% Off on Clothing</h3>
+                <p>On selected items only</p>
+            </div>
+            <div class="offer-card">
+                <h3>Bumper Offer on Groceries</h3>
+                <p>Get Free Delivery</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel (Hidden by default) -->
+    <div id="admin-panel" class="admin-panel">
+        <h2 class="section-title">Admin Panel</h2>
+        <form id="product-form">
+            <input type="text" id="product-name" placeholder="Product Name" required>
+            <input type="text" id="product-price" placeholder="Price" required>
+            <input type="text" id="product-image" placeholder="Image URL" required>
+            <select id="product-category" required>
+                <option value="">Select Category</option>
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Kids">Kids</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Home Appliances">Home Appliances</option>
+                <option value="Grocery">Grocery</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Cosmetics">Cosmetics</option>
+                <option value="Toys">Toys</option>
+            </select>
+            <textarea id="product-description" placeholder="Product Description"></textarea>
+            <label style="margin:10px 0;display:block;">
+                <input type="checkbox" id="product-trending">
+                Trending Product
+            </label>
+            <button type="submit">Add Product</button>
+        </form>
+        <button id="toggle-admin">Hide Admin Panel</button>
+    </div>
+    <button id="show-admin-panel">Show Admin Panel</button>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Trending Items Section -->
+        <section class="category-section" id="trending">
+            <h2 class="category-title">Trending Items</h2>
+            <div class="product-grid" id="trending-products"></div>
+        </section>
+        <!-- All Products Sections -->
+        <section class="category-section" id="all-products">
+            <h2 class="category-title">All Products</h2>
+            <div class="product-grid" id="all-products-list"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: support@s-mart.com</p>
+                <p>Phone: +91-1234567890</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <p>About Us</p>
+                <p>Careers</p>
+                <p>Privacy Policy</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 S-Mart. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Function to render products on the page
+        const renderProducts = (products) => {
+            const allProductsList = document.getElementById('all-products-list');
+            const trendingProductsList = document.getElementById('trending-products');
+            allProductsList.innerHTML = '';
+            trendingProductsList.innerHTML = '';
+
+            // Trending: products where is_trending is true
+            products.filter(p => p.is_trending).forEach(product => {
+                const trendingCard = document.createElement('div');
+                trendingCard.className = 'product-card';
+                trendingCard.innerHTML = `
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h2 class="product-name">${product.name}</h2>
+                        <p class="product-price">₹${product.price}</p>
+                    </div>
+                `;
+                trendingProductsList.appendChild(trendingCard);
+            });
+
+            // All products (with delete button)
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <h2 class="product-name">${product.name}</h2>
+                        <p class="product-price">₹${product.price}</p>
+                        <button class="delete-btn" data-id="${product.id}">Delete</button>
+                    </div>
+                `;
+                allProductsList.appendChild(productCard);
+            });
+        };
+        
+        // Function to fetch and display products from the backend
+        const fetchProducts = async () => {
+            try {
+                const response = await fetch('http://localhost:3000/api/products');
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                const productsList = await response.json();
+                renderProducts(productsList);
+            } catch (error) {
+                console.error("Error fetching products:", error);
+            }
+        };
+
+        // Handle form submission to add new product
+        document.getElementById('product-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('product-name').value.trim();
+            const price = document.getElementById('product-price').value.trim();
+            const image = document.getElementById('product-image').value.trim();
+            const category = document.getElementById('product-category').value;
+            const description = document.getElementById('product-description').value.trim();
+            const is_trending = document.getElementById('product-trending').checked;
+
+            // Basic validation
+            if (!name || !price || isNaN(price) || Number(price) <= 0 || !image || !category) {
+                alert("Please fill all fields with valid data.");
+                return;
+            }
+
+            const newProduct = { name, price, image, category, description, is_trending };
+
+            try {
+                const response = await fetch('http://localhost:3000/api/admin/products', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(newProduct),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to add product');
+                }
+                document.getElementById('product-form').reset();
+                fetchProducts(); // Refresh the list
+            } catch (error) {
+                console.error("Error adding product:", error);
+                alert("Error adding product.");
+            }
+        });
+
+        // Handle product deletion
+        document.addEventListener('click', async (e) => {
+            if (e.target.classList.contains('delete-btn')) {
+                const productId = e.target.dataset.id;
+                if (!confirm("Are you sure you want to delete this product?")) return;
+                try {
+                    const response = await fetch(`http://localhost:3000/api/admin/products/${productId}`, {
+                        method: 'DELETE',
+                    });
+                    if (!response.ok) {
+                        throw new Error('Failed to delete product');
+                    }
+                    fetchProducts(); // Refresh the list
+                } catch (error) {
+                    console.error("Error deleting product:", error);
+                    alert("Error deleting product.");
+                }
+            }
+        });
+
+        // Show/hide admin panel
+        document.getElementById('show-admin-panel').addEventListener('click', () => {
+            document.getElementById('admin-panel').style.display = 'block';
+            document.getElementById('show-admin-panel').style.display = 'none';
+        });
+
+        document.getElementById('toggle-admin').addEventListener('click', () => {
+            document.getElementById('admin-panel').style.display = 'none';
+            document.getElementById('show-admin-panel').style.display = 'block';
+        });
+
+        // Initial fetch
+        fetchProducts();
+    </script>
+</body>
+</html>

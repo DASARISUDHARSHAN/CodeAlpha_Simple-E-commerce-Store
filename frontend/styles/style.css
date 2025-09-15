@@ -1,0 +1,235 @@
+        /* --- General Styling and Fonts --- */
+        :root {
+            /* background-image: url('https://image.api.playstation.com/vulcan/ap/rnd/202011/0402/AcjaXqwZzggGiKLFdEfHMp0H.png'); */
+            --primary-color: #ffffff;
+            --secondary-color: #000000;
+            --accent-color: #ff4500; /* A vibrant orange for highlights */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden; /* Prevents scroll during the intro */
+        }
+        
+        /* --- Loading Screen Animations and Layout --- */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--secondary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .loading-text {
+            color: var(--primary-color);
+            font-size: 20em;
+            font-weight: bold;
+            letter-spacing: -20px;
+            /* Animation is handled by JavaScript for better control */
+        }
+        
+        /* Specific classes for animation states */
+        .loading-text.zoomed {
+            font-size: 10em;
+            letter-spacing: 0;
+            transition: font-size 1s ease-in-out, letter-spacing 1s ease-in-out;
+        }
+
+        .loading-text.mart-added {
+            letter-spacing: 5px;
+            transition: font-size 0.5s ease-in-out, letter-spacing 0.5s ease-in-out;
+        }
+        
+        /* --- Loading Images Layout and Animations --- */
+        .loading-image {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 50%; /* Circular images */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+            z-index: 999; /* Below the main logo text */
+        }
+        
+        .loading-image.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Specific positions for each image */
+        .image-1 { top: 15%; left: 20%; background-image: url('https://placehold.co/150x150/ff7f50/000000?text=Grocery'); }
+        .image-2 { top: 40%; left: 5%; background-image: url('https://placehold.co/150x150/3cb371/000000?text=Appliance'); }
+        .image-3 { top: 65%; left: 15%; background-image: url('https://placehold.co/150x150/6495ed/000000?text=Clothing'); }
+        .image-4 { top: 80%; left: 43%; background-image: url('https://placehold.co/150x150/ffa07a/000000?text=Electronics'); }
+        .image-5 { top: 60%; right: 15%; background-image: url('https://placehold.co/150x150/9370db/000000?text=Fashion'); }
+        .image-6 { top: 30%; right: 5%; background-image: url('https://placehold.co/150x150/87ceeb/000000?text=Gadget'); }
+        .image-7 { top: 10%; right: 25%; background-image: url('https://placehold.co/150x150/ffb6c1/000000?text=Home'); }
+        .image-8 { top: 8%; right: 45%; background-image: url('https://placehold.co/150x150/20b2aa/000000?text=Essentials'); }
+
+
+        /* --- Main Content Layout and Video Background --- */
+        .main-content {
+            display: none; /* Hidden by default, shown after loading */
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        #background-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+        }
+        
+        /* --- UI Overlay for Text and Navigation --- */
+        .hero-section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            color: var(--primary-color);
+            background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent overlay */
+        }
+        
+        .hero-text h1 {
+            font-size: 5em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            transition: all 1s ease-in-out; /* Smooth transition for the title */
+        }
+        
+        .hero-text p {
+            font-size: 1.5em;
+            margin-top: 10px;
+        }
+        
+        .cta-button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--secondary-color);
+            background-color: var(--primary-color);
+            border: none;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            transform: scale(1.05);
+        }
+        
+        /* --- Navigation Bar --- */
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--primary-color);
+            z-index: 1001;
+        }
+        
+        .navbar .logo {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-icons a {
+            font-size: 1em;
+            color: var(--primary-color);
+            text-decoration: underline;
+            transition: color 0.3s ease;
+
+        }
+        .nav-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* --- Responsive Design for Mobile Devices --- */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px 20px;
+                z-index: 1001;
+            }
+        
+            .nav-links {
+                display: none; /* Hide nav links on smaller screens */
+            }
+            
+            .hero-text h1 {
+                font-size: 3em;
+            }
+        
+            .hero-text p {
+                font-size: 1.2em;
+                
+            }
+        
+            .cta-button {
+                padding: 12px 30px;
+                font-size: 1em;
+                text-decoration:none;
+            }
+        
+            .loading-text {
+                font-size: 10em;
+            }
+        }

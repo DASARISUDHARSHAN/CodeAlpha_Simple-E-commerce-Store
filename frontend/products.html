@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-Mart | Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .sticky-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+        }
+        .offer-banner {
+            animation: fadeIn 0.7s ease-in-out;
+            transition: background-color 0.01s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .category-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Header with Offer Banner and Sticky Navbar -->
+    <header class="sticky-header">
+        <div id="offer-banner" class="offer-banner bg-yellow-400 text-gray-900 text-center py-2 font-semibold">
+            🎉 Get 20% OFF on all electronics! Limited time offer.
+        </div>
+        <div class="bg-white shadow-md">
+            <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+                <h1 class="text-3xl font-bold text-indigo-600">S-Mart</h1>
+                <div class="flex-grow flex items-center justify-center space-x-6">
+                    <!-- Search Bar -->
+                    <div class="relative w-1/3">
+                        <input type="text" id="search-input" placeholder="Search products..." class="w-full px-4 py-2 pl-10 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <!-- Categories Navigation -->
+                    <nav class="hidden md:flex space-x-6 text-gray-600 font-medium">
+                        <a href="#recents" class="hover:text-indigo-600">Recents</a>
+                        
+                        <!-- Shopping Dropdown -->
+                        <div class="relative group">
+                            <button class="hover:text-indigo-600">Shopping</button>
+                            <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-md mt-2 w-40 z-20">
+                                <a href="#" class="block px-4 py-2 hover:bg-gray-100" data-category="men">Men</a>
+                                <a href="#" class="block px-4 py-2 hover:bg-gray-100" data-category="women">Women</a>
+                                <a href="#" class="block px-4 py-2 hover:bg-gray-100" data-category="kids">Kids</a>
+                            </div>
+                        </div>
+
+                        <a href="#" class="hover:text-indigo-600" data-category="electronics">Electronics</a>
+                        <a href="#" class="hover:text-indigo-600" data-category="home-appliances">Home Appliances</a>
+                        <a href="#" class="hover:text-indigo-600" data-category="grocery">Grocery</a>
+                        
+                        <!-- More Dropdown -->
+                        <div class="relative group">
+                            <button class="hover:text-indigo-600">More</button>
+                            <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-md mt-2 w-40 z-20">
+                                <a href="#" class="block px-4 py-2 hover:bg-gray-100" data-category="furniture">Furniture</a>
+                                <a href="#" class="block px-4 py-2 hover:bg-gray-100" data-category="cosmetics">Cosmetics</a>
+                                <a href="#" class="block px-4 py-2 hover:bg-gray-100" data-category="toys">Toys</a>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+                <!-- Profile and Cart Icons -->
+                <div class="flex items-center space-x-4">
+                    <a href="profile.html" id="profile-btn" class="text-gray-600 hover:text-indigo-600 font-medium" title="Profile">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>
+                    </a>
+                    <a href="cart.html" class="text-gray-600 hover:text-indigo-600 font-medium" title="Cart">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zm-8.9-5h7.45c.75 0 1.41-.41 1.75-1.03L23.68 6.6c.25-.45.16-1-.21-1.42C23.29 5.09 22.85 5 22.39 5H7.12L6.15 2.1c-.24-.76-.94-1.1-1.7-.84L.66 4.97c-.23.07-.38.3-.38.56s.15.49.38.56L3.92 6H5.21c-.48.6-1 1.45-1.4 2.15l-1.64 2.8C.99 11.2.9 11.66 1.13 12.11s.62.79 1.07.89L2.8 13.5c-.2.24-.3.52-.3.8-.1 1.5.8 2.5 2.5 2.5h11.75l-1.92-3.35zM7.15 13H14.6l-1.4 2H5.75l1.4-2z"></path></svg>
+                    </a>
+                    <a href="login.html" id="logout-btn" class="text-gray-600 hover:text-indigo-600 font-medium">
+                        <p>Logout</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 mt-40">
+        <h2 class="text-4xl font-bold text-center mb-8 text-gray-900">Trending Items</h2>
+        <div id="trending-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16">
+            <!-- Trending product cards will be injected here -->
+        </div>
+
+        <h2 class="text-4xl font-bold text-center mb-8 text-gray-900">All Products</h2>
+        <div id="all-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- All product cards will be injected here -->
+        </div>
+        
+        <div id="message-box" class="fixed bottom-4 right-4 p-4 rounded-lg shadow-lg text-white font-bold hidden z-50"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-10 mt-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- About Us -->
+            <div class="col-span-1">
+                <h3 class="text-xl font-bold text-white mb-4">S-Mart</h3>
+                <p class="text-sm">Your one-stop shop for all your needs. Quality products, fast shipping, and exceptional service.</p>
+                <div class="flex space-x-4 mt-4">
+                    <a href="#" class="text-gray-400 hover:text-white" ><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.733 0-1.325.592-1.325 1.325v21.35c0 .733.592 1.325 1.325 1.325h11.497V14.68h-4.223v-5.26h4.223V6.945c0-4.174 2.508-6.467 6.273-6.467h3.332v4.545h-2.454c-2.175 0-2.313 1.026-2.313 2.155v2.895h4.72l-.707 5.26h-4.013V24h6.582c.733 0 1.325-.592 1.325-1.325V1.325c0-.733-.592-1.325-1.325-1.325z"/></svg></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 5 5 0 002.163-2.723 10 10 0 01-3.138 1.192 5 5 0 00-8.525 4.647A14.242 14.242 0 011.96 4.341a5 5 0 001.55 6.678 4.973 4.973 0 01-2.26-.62v.063c0 2.454 1.745 4.5 4.066 4.973A4.954 4.954 0 019.2 16.598a5.006 5.006 0 01-3.13 1.082 5.013 5.013 0 01-1.28.17 14.227 14.227 0 007.726 2.25c9.276 0 14.33-7.697 14.33-14.322 0-.218-.005-.436-.015-.653a10.273 10.273 0 002.52-2.618z"/></svg></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.627-5.373-12-12-12zm6.65 18.04c-.015.013-.03.027-.044.04-1.396 1.492-3.242 2.37-5.286 2.37-4.048 0-7.333-3.284-7.333-7.333 0-2.045.878-3.891 2.37-5.286.013-.014.027-.03.04-.044.015-.013.03-.027.045-.04l2.164-2.163a1.5 1.5 0 012.121 0l4.327 4.328a1.5 1.5 0 010 2.121l-2.163 2.164c.014.013.027.03.04.045.014.013.028.027.042.04l2.164 2.163a1.5 1.5 0 010 2.121l-4.328 4.327a1.5 1.5 0 01-2.121 0l-2.163-2.164c-.014-.013-.027-.03-.04-.044-.013-.014-.027-.028-.04-.044a7.318 7.318 0 01-1.745 2.163 1.5 1.5 0 01-2.121 0l-2.164-2.163a1.5 1.5 0 010-2.122l2.163-2.163c.014-.014.027-.03.04-.044.013-.014.027-.027.04-.04z"/></svg></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M16 11.25a.75.75 0 01.75.75v3c0 .414-.336.75-.75.75h-8.5c-.414 0-.75-.336-.75-.75v-3a.75.75 0 01.75-.75h8.5zM12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-4.75 14.25h9.5c.69 0 1.25-.56 1.25-1.25v-3c0-.69-.56-1.25-1.25-1.25h-9.5c-.69 0-1.25.56-1.25 1.25v3c0 .69.56 1.25 1.25 1.25z"/></svg></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-xl font-bold text-white mb-4">Quick Links</h3>
+                <ul>
+                    <li><a href="#" class="text-sm hover:text-indigo-400">About Us</a></li>
+                    <li><a href="#" class="text-sm hover:text-indigo-400">Contact Us</a></li>
+                    <li><a href="#" class="text-sm hover:text-indigo-400">FAQs</a></li>
+                    <li><a href="#" class="text-sm hover:text-indigo-400">Privacy Policy</a></li>
+                    <li><a href="#" class="text-sm hover:text-indigo-400">Terms of Use</a></li>
+                </ul>
+            </div>
+
+            <!-- Categories -->
+            <div>
+                <h3 class="text-xl font-bold text-white mb-4">Categories</h3>
+                <ul>
+                    <li><a href="#" class="text-sm hover:text-indigo-400" data-category="clothing">Clothing</a></li>
+                    <li><a href="#" class="text-sm hover:text-indigo-400" data-category="electronics">Electronics</a></li>
+                    <li><a href="#" class="text-sm hover:text-indigo-400" data-category="home-appliances">Home Appliances</a></li>
+                    <li><a href="#" class="text-sm hover:text-indigo-400" data-category="grocery">Grocery</a></li>
+                    <li><a href="#" class="text-sm hover:text-indigo-400" data-category="more">More</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter Signup -->
+            <div>
+                <h3 class="text-xl font-bold text-white mb-4">Newsletter</h3>
+                <p class="text-sm">Stay up to date with our latest offers.</p>
+                <form class="mt-4 flex">
+                    <input type="email" placeholder="Your email address" class="w-full px-4 py-2 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-gray-900">
+                    <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-r-lg font-semibold hover:bg-indigo-700">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="mt-8 text-center text-gray-500 text-sm">
+            <p>&copy; <span id="current-year"></span> S-Mart. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const productsGrid = document.getElementById('all-products-grid');
+            const trendingProductsGrid = document.getElementById('trending-products-grid');
+            const messageBox = document.getElementById('message-box');
+            const searchInput = document.getElementById('search-input');
+            const categoryFilter = document.getElementById('category-filter');
+            const categoryDropdownLinks = document.querySelectorAll('.category-dropdown a');
+            let allProducts = [];
+
+            // Offer Banner Logic
+            const offerBanner = document.getElementById('offer-banner');
+            const offers = [
+                { text: '🎉 Get 20% OFF on all electronics! Limited time offer.', color: 'bg-yellow-400' },
+                { text: '👕 Shop the latest trends in clothing with 15% OFF!', color: 'bg-blue-400' },
+                { text: '🛒 Free shipping on all grocery orders over $50!', color: 'bg-green-400' },
+                { text: '🏠 Upgrade your home with 10% OFF on all appliances.', color: 'bg-pink-400' }
+            ];
+            let currentOfferIndex = 0;
+
+            function updateOfferBanner() {
+                const offer = offers[currentOfferIndex];
+                offerBanner.textContent = offer.text;
+                // Fade out, change color, fade in
+                offerBanner.style.opacity = '0';
+                setTimeout(() => {
+                    offerBanner.className = `offer-banner text-gray-900 text-center py-2 font-semibold ${offer.color}`;
+                    offerBanner.style.opacity = '1';
+                }, 500);
+                currentOfferIndex = (currentOfferIndex + 1) % offers.length;
+            }
+            setInterval(updateOfferBanner, 5000);
+            
+            // --- Authentication Check ---
+            try {
+                const userId = localStorage.getItem('userId');
+                if (!userId) {
+                    // Use a more user-friendly message than a simple alert
+                    showMessage('You must be logged in to view products.', 'error');
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                }
+            } catch (e) {
+                // If localStorage is not available, handle gracefully
+                showMessage('Authentication error. Please log in again.', 'error');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            }
+            
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                localStorage.removeItem('userId');
+                showMessage('You have been logged out.', 'success');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            });
+            
+            // --- UI Helper Functions ---
+            function showMessage(message, type = 'success') {
+                messageBox.textContent = message;
+                messageBox.className = `fixed bottom-4 right-4 p-4 rounded-lg shadow-lg text-white font-bold z-50 transition-all duration-300 ${type === 'success' ? 'bg-green-500' : 'bg-red-500'} block`;
+                setTimeout(() => {
+                    messageBox.classList.add('hidden');
+                }, 3000);
+            }
+            
+            // --- Fetch and Render Products ---
+            async function fetchProducts() {
+                try {
+                    const response = await fetch('http://localhost:3000/api/products');
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch products');
+                    }
+                    allProducts = await response.json();
+                    
+                    // Show trending items
+                    const trendingProducts = allProducts.filter(p => p.is_trending);
+                    renderProducts(trendingProducts, trendingProductsGrid);
+
+                    // Show all products
+                    renderProducts(allProducts, productsGrid);
+
+                } catch (error) {
+                    console.error('Error:', error);
+                    showMessage('Failed to load products.', 'error');
+                }
+            }
+
+            function renderProducts(products, container) {
+                container.innerHTML = '';
+                if (products.length === 0) {
+                    container.innerHTML = '<p class="text-center text-gray-500 col-span-full">No products found.</p>';
+                    return;
+                }
+                products.forEach(product => {
+                    const price = Number(product.price) || 0;
+                    const productCard = document.createElement('div');
+                    productCard.className = 'bg-white p-6 rounded-xl shadow-lg transform transition-transform duration-300 hover:scale-105 hover:shadow-2xl flex flex-col items-center text-center';
+                    productCard.innerHTML = `
+                        <a href="product-detail.html?id=${product.id}">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover rounded-lg mb-4">
+                        </a>
+                        <h3 class="text-xl font-semibold mb-2 text-gray-900">
+                            <a href="product-detail.html?id=${product.id}">${product.name}</a>
+                        </h3>
+                        <p class="text-gray-600 mb-4 font-medium">$${price.toFixed(2)}</p>
+                        <button data-product-id="${product.id}" class="add-to-cart-btn mt-auto w-full bg-indigo-500 text-white py-2 rounded-full font-bold hover:bg-indigo-600 transition-colors duration-300">
+                            Add to Cart
+                        </button>
+                    `;
+                    container.appendChild(productCard);
+                });
+            }
+
+
+            // --- Filtering and Searching ---
+            function filterAndSearch() {
+                const searchTerm = searchInput.value.toLowerCase();
+                // The categoryFilter element doesn't exist in the HTML, so we skip it to prevent errors
+                let filteredProducts = allProducts.filter(product => {
+                    const matchesSearch = product.name.toLowerCase().includes(searchTerm) || (product.description && product.description.toLowerCase().includes(searchTerm));
+                    return matchesSearch;
+                });
+                renderProducts(filteredProducts, productsGrid);
+                trendingProductsGrid.innerHTML = '';
+            }
+
+            searchInput.addEventListener('input', filterAndSearch);
+            
+            // --- Add to Cart Functionality ---
+            document.body.addEventListener('click', async (e) => {
+                if (e.target.classList.contains('add-to-cart-btn')) {
+                    const productId = e.target.dataset.productId;
+                    const quantity = 1;
+                    const url = 'http://localhost:3000/api/cart';
+                    const userId = localStorage.getItem('userId');
+                    
+                    if (!userId) {
+                        showMessage('You must be logged in to add items to the cart.', 'error');
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ userId, productId, quantity })
+                        });
+                        const result = await response.json();
+
+                        if (response.ok) {
+                            showMessage('✅ ' + result.message);
+                        } else {
+                            showMessage('❌ ' + result.error, 'error');
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        showMessage('❌ Network error. Could not add item to cart.', 'error');
+                    }
+                }
+            });
+
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            fetchProducts();
+        });
+    </script>
+</body>
+</html>
